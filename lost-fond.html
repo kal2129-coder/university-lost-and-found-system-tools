@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniFind - Lost and Found</title>
+    <link rel="stylesheet" href="lost-found.css">
+</head>
+<body>
+
+    <header>
+        <h1>UniFind</h1>
+        <p>University Lost and Found System</p>
+    </header>
+
+    <main class="container">
+        <h2>Report a Lost or Found Item</h2>
+
+        <form id="itemForm">
+            <label for="itemName">Item Name</label>
+            <input type="text" id="itemName" required>
+
+            <label for="itemType">Report Type</label>
+            <select id="itemType" required>
+                <option value="">Choose type</option>
+                <option value="Lost">Lost Item</option>
+                <option value="Found">Found Item</option>
+            </select>
+
+            <label for="location">Location</label>
+            <input type="text" id="location" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" required></textarea>
+
+            <button type="submit">Submit Report</button>
+        </form>
+
+        <h2>Reported Items</h2>
+        <div id="itemsList"></div>
+    </main>
+
+    <script src="lost-found.js"></script>
+</body>
+</html>
