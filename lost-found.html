@@ -15,9 +15,11 @@
     </header>
 
     <main class="container">
+
         <h2>Report a Lost or Found Item</h2>
 
         <form id="itemForm">
+
             <label for="itemName">Item Name</label>
             <input type="text" id="itemName" required>
 
@@ -35,12 +37,62 @@
             <textarea id="description" required></textarea>
 
             <button type="submit">Submit Report</button>
+
         </form>
 
-        <h2>Reported Items</h2>
-        <div id="itemsList"></div>
+        <section class="search-section">
+
+            <h2>Search and Filter Items</h2>
+
+            <label for="searchInput">Search Item</label>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by item name or description..."
+            >
+
+            <label for="typeFilter">Filter by Type</label>
+            <select id="typeFilter">
+                <option value="All">All Types</option>
+                <option value="Lost">Lost Items</option>
+                <option value="Found">Found Items</option>
+            </select>
+
+            <label for="locationFilter">Filter by Location</label>
+            <input
+                type="text"
+                id="locationFilter"
+                placeholder="Enter location..."
+            >
+
+            <label for="statusFilter">Filter by Status</label>
+            <select id="statusFilter">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+
+            <button type="button" id="clearFilters">
+                Clear Filters
+            </button>
+
+        </section>
+
+        <section class="reported-section">
+
+            <h2>Reported Items</h2>
+
+            <p id="resultCount">Showing 0 items</p>
+
+            <div id="itemsList"></div>
+
+        </section>
+
     </main>
 
     <script src="lost-found.js"></script>
+
 </body>
 </html>
