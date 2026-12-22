@@ -1,0 +1,28 @@
+name: UniFind CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check project files
+        run: |
+          test -f index.html
+          test -f login.html
+          test -f register.html
+          test -f lost-found.html
+          test -f admin.js
+
+      - name: Check JavaScript syntax
+        run: |
+          npm install -g prettier
+          prettier --check "*.js"
