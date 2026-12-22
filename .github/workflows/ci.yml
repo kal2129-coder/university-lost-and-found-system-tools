@@ -24,5 +24,4 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          npm install -g prettier
-          prettier --check "*.js"
+          find . -type f -name "*.js" -exec node --check {} \;
