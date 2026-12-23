@@ -1,104 +1,175 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UniFind - Admin Dashboard</title>
+
+    <title>UniFind | Admin Dashboard</title>
+
     <link rel="stylesheet" href="admin.css">
 </head>
+
 <body>
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
-        <h2 class="logo">UniFind</h2>
-        <p class="menu-title">MAIN MENU</p>
 
-        <a href="#dashboard">Dashboard</a>
-        <a href="#reports">Manage Reports</a>
-        <a href="#administrators">Manage Administrators</a>
-
-        <div class="sidebar-bottom">
-            <p>Administrator</p>
-            <button id="logoutBtn">Logout</button>
+        <div class="logo">
+            Uni<span>Find</span>
         </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard" class="active">
+                Dashboard
+            </a>
+
+            <a href="#reports">
+                Manage Reports
+            </a>
+
+            <a href="#administrators">
+                Manage Administrators
+            </a>
+
+        </nav>
+
+        <button type="button" id="logoutBtn" class="logout-btn">
+            Logout
+        </button>
+
     </aside>
 
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- TOP HEADER -->
         <header class="topbar">
-            <h2>Admin Dashboard</h2>
-            <div class="admin-profile">
-                <span id="adminName">Administrator</span>
-                <div class="admin-avatar">A</div>
+
+            <div>
+                <h1>Admin Dashboard</h1>
+
+                <p>
+                    Welcome back,
+                    <span id="welcomeName">Administrator</span>
+                </p>
             </div>
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">
+                    A
+                </div>
+
+                <span id="adminName">Administrator</span>
+
+            </div>
+
         </header>
 
-        <section id="dashboard">
-            <div class="welcome-card">
-                <h1>Welcome, <span id="welcomeName">Admin</span>!</h1>
-                <p>Manage lost and found reports at your university.</p>
-            </div>
 
-            <div class="statistics">
+        <!-- DASHBOARD OVERVIEW -->
+        <section id="dashboard" class="dashboard-section">
+
+            <h2>Dashboard Overview</h2>
+
+            <p class="section-description">
+                Monitor and manage university lost and found activities.
+            </p>
+
+            <div class="stats-container">
+
                 <div class="stat-card">
                     <h3>Total Items</h3>
-                    <h2 id="totalItems">0</h2>
+                    <p id="totalItems">0</p>
                 </div>
 
                 <div class="stat-card">
                     <h3>Lost Items</h3>
-                    <h2 id="lostItems">0</h2>
+                    <p id="lostItems">0</p>
                 </div>
 
                 <div class="stat-card">
                     <h3>Found Items</h3>
-                    <h2 id="foundItems">0</h2>
+                    <p id="foundItems">0</p>
                 </div>
 
                 <div class="stat-card">
                     <h3>Pending Items</h3>
-                    <h2 id="pendingItems">0</h2>
+                    <p id="pendingItems">0</p>
                 </div>
+
             </div>
+
         </section>
 
-        <!-- MANAGE REPORTS -->
-        <section class="content-section" id="reports">
-            <div class="section-heading">
-                <div>
-                    <h2>Manage Student Reports</h2>
-                    <p>Review and manage reported lost and found items.</p>
-                </div>
-                <span id="reportCount">0 Reports</span>
-            </div>
 
+        <!-- MANAGE STUDENT REPORTS -->
+        <section id="reports" class="dashboard-section">
+
+            <h2>Manage Student Reports</h2>
+
+            <p class="section-description">
+                Review, approve, reject, resolve and delete student reports.
+            </p>
+
+            <!-- SEARCH AND FILTER -->
             <div class="filters">
+
                 <input
                     type="text"
                     id="searchInput"
-                    placeholder="Search reports..."
+                    placeholder="Search item or location..."
                 >
 
                 <select id="typeFilter">
-                    <option value="all">All Types</option>
+
+                    <option value="">All Types</option>
+
                     <option value="Lost">Lost</option>
+
                     <option value="Found">Found</option>
+
                 </select>
 
                 <select id="statusFilter">
-                    <option value="all">All Status</option>
+
+                    <option value="">All Statuses</option>
+
                     <option value="Pending">Pending</option>
+
                     <option value="Approved">Approved</option>
+
                     <option value="Rejected">Rejected</option>
+
                     <option value="Resolved">Resolved</option>
+
                 </select>
+
             </div>
 
+
+            <!-- REPORT COUNT -->
+            <div class="report-heading">
+
+                <h3>Student Reports</h3>
+
+                <span id="reportCount">0 Reports</span>
+
+            </div>
+
+
+            <!-- REPORT TABLE -->
             <div class="table-container">
+
                 <table>
+
                     <thead>
                         <tr>
-                            <th>Item</th>
+                            <th>Item Name</th>
                             <th>Type</th>
                             <th>Location</th>
                             <th>Status</th>
@@ -106,103 +177,172 @@
                         </tr>
                     </thead>
 
-                    <tbody id="itemsTable"></tbody>
+                    <tbody id="itemsTable">
+
+                        <tr>
+                            <td colspan="5">
+                                Reports will appear here.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
                 </table>
+
             </div>
 
-            <p id="itemCount">Showing 0 reports</p>
+            <p id="itemCount">
+                Showing 0 reports
+            </p>
+
         </section>
 
-        <!-- MANAGE ADMINISTRATORS -->
-        <section class="content-section" id="administrators">
 
-            <div class="section-heading">
-                <div>
-                    <h2>Manage Administrators</h2>
-                    <p>Create and manage UniFind administrator accounts.</p>
-                </div>
-                <span id="adminCount">0 Administrators</span>
-            </div>
+        <!-- CREATE ADMINISTRATOR -->
+        <section id="administrators" class="dashboard-section">
 
-            <div class="admin-form-card">
+            <h2>Manage Administrators</h2>
+
+            <p class="section-description">
+                Create additional administrator accounts.
+            </p>
+
+
+            <!-- CREATE ADMIN FORM -->
+            <div class="admin-form-container">
+
                 <h3>Create New Administrator</h3>
 
                 <form id="adminForm">
 
                     <div class="form-group">
-                        <label for="newAdminName">Full Name</label>
+
+                        <label for="newAdminName">
+                            Full Name
+                        </label>
+
                         <input
                             type="text"
                             id="newAdminName"
-                            placeholder="Enter administrator name"
+                            placeholder="Enter full name"
                             required
                         >
+
                     </div>
 
+
                     <div class="form-group">
-                        <label for="newAdminEmail">Email Address</label>
+
+                        <label for="newAdminEmail">
+                            Email Address
+                        </label>
+
                         <input
                             type="email"
                             id="newAdminEmail"
                             placeholder="Enter email address"
                             required
                         >
+
                     </div>
 
+
                     <div class="form-group">
-                        <label for="newAdminPassword">Password</label>
+
+                        <label for="newAdminPassword">
+                            Password
+                        </label>
+
                         <input
                             type="password"
                             id="newAdminPassword"
-                            placeholder="Minimum 6 characters"
-                            minlength="6"
+                            placeholder="Enter password"
                             required
                         >
+
                     </div>
 
+
                     <div class="form-group">
+
                         <label for="confirmAdminPassword">
                             Confirm Password
                         </label>
+
                         <input
                             type="password"
                             id="confirmAdminPassword"
                             placeholder="Confirm password"
-                            minlength="6"
                             required
                         >
+
                     </div>
 
-                    <button type="submit" class="primary-btn">
-                        + Create Administrator
+
+                    <button type="submit" class="create-admin-btn">
+                        Create Administrator
                     </button>
 
                     <p id="adminMessage"></p>
+
                 </form>
+
             </div>
 
-            <div class="admin-list-card">
-                <h3>Administrator Accounts</h3>
+
+            <!-- ADMINISTRATOR TABLE -->
+            <div class="admin-list-container">
+
+                <h3>Existing Administrators</h3>
 
                 <div class="table-container">
+
                     <table>
+
                         <thead>
+
                             <tr>
-                                <th>Name</th>
-                                <th>Email</th>
+                                <th>Full Name</th>
+                                <th>Email Address</th>
                                 <th>Action</th>
                             </tr>
+
                         </thead>
 
-                        <tbody id="adminsTable"></tbody>
+                        <tbody id="adminsTable">
+
+                            <tr>
+                                <td colspan="3">
+                                    Administrators will appear here.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
                     </table>
+
                 </div>
+
             </div>
 
         </section>
 
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                © 2026 UniFind. University Lost and Found System.
+            </p>
+
+        </footer>
+
     </main>
 
+
+    <!-- ADMIN JAVASCRIPT -->
     <script src="admin.js"></script>
+
 </body>
+
 </html>

@@ -1,140 +1,310 @@
 
-// UNIFIND AUTHENTICATION
+// ==========================================
+// UNIFIND AUTHENTICATION SYSTEM
+// STUDENT + ADMIN
+// ==========================================
 
-// GET ADMIN ACCOUNTS
+const registerForm = document.getElementById("registerForm");
+const loginForm = document.getElementById("loginForm");
+
+// ==========================================
+// ADMIN ACCOUNTS
+// ==========================================
+
 function getAdmins() {
-    let admins = JSON.parse(localStorage.getItem("unifind_admins"));
+    try {
+        let admins = JSON.parse(
+            localStorage.getItem("unifind_admins")
+        );
 
-    if (!admins) {
-        admins = [
-            {
+        if (!Array.isArray(admins)) {
+            admins = [];
+        }
+
+        if (admins.length === 0) {
+            admins = [{
                 name: "Main Administrator",
                 email: "admin@unifind.com",
                 password: "admin123"
-            }
-        ];
+            }];
 
-        localStorage.setItem("unifind_admins", JSON.stringify(admins));
+            saveAdmins(admins);
+        }
+
+        return admins;
+
+    } catch (error) {
+        console.error("Admin storage error:", error);
+        return [];
     }
-
-    return admins;
 }
 
-// GET STUDENT ACCOUNTS
+function saveAdmins(admins) {
+    localStorage.setItem(
+        "unifind_admins",
+        JSON.stringify(admins)
+    );
+}
+
+// Initialize administrator accounts
+getAdmins();
+
+// ==========================================
+// STUDENT ACCOUNTS
+// ==========================================
+
 function getStudents() {
-    return JSON.parse(localStorage.getItem("unifind_students")) || [];
-}
-
-// LOGIN
-const loginForm = document.getElementById("loginForm");
-
-if (loginForm) {
-    loginForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-
-        const email = document.getElementById("email").value.trim().toLowerCase();
-        const password = document.getElementById("password").value;
-        const message = document.getElementById("message");
-
-        // CHECK ADMIN
-        const admins = getAdmins();
-
-        const admin = admins.find(a =>
-            a.email.toLowerCase() === email &&
-            a.password === password
+    try {
+        const students = JSON.parse(
+            localStorage.getItem("unifind_students")
         );
 
-        if (admin) {
-            sessionStorage.setItem("unifind_role", "admin");
-            sessionStorage.setItem("unifind_admin", JSON.stringify(admin));
+        return Array.isArray(students) ? students : [];
 
-            window.location.href = "admin.html";
-            return;
-        }
-
-        // CHECK STUDENT
-        const students = getStudents();
-
-        const student = students.find(s =>
-            s.email.toLowerCase() === email &&
-            s.password === password
-        );
-
-        if (student) {
-            sessionStorage.setItem("unifind_role", "student");
-            sessionStorage.setItem("unifind_student", JSON.stringify(student));
-
-            window.location.href = "lost-found.html";
-            return;
-        }
-
-        message.textContent = "Invalid email or password.";
-        message.style.color = "red";
-    });
+    } catch (error) {
+        return [];
+    }
 }
 
-// REGISTRATION
-const registerForm = document.getElementById("registerForm");
+function saveStudents(students) {
+    localStorage.setItem(
+        "unifind_students",
+        JSON.stringify(students)
+    );
+}
+
+// ==========================================
+// STUDENT REGISTRATION
+// ==========================================
 
 if (registerForm) {
-    registerForm.addEventListener("submit", function (e) {
-        e.preventDefault();
 
-        const name = document.getElementById("fullname").value.trim();
-        const studentId = document.getElementById("studentId").value.trim();
-        const email = document.getElementById("email").value.trim().toLowerCase();
-        const phone = document.getElementById("phone").value.trim();
-        const password = document.getElementById("password").value;
-        const confirmPassword = document.getElementById("confirmPassword").value;
+    registerForm.addEventListener("submit", function(event) {
 
-        const message = document.getElementById("message");
+        event.preventDefault();
+
+        const fullname =
+            document.getElementById("fullname").value.trim();
+
+        const studentId =
+            document.getElementById("studentId").value.trim();
+
+        const email =
+            document.getElementById("email").value.trim().toLowerCase();
+
+        const phone =
+            document.getElementById("phone").value.trim();
+
+        const password =
+            document.getElementById("password").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        const message =
+            document.getElementById("message");
+
+        const students = getStudents();
+        const admins = getAdmins();
+
+        if (
+            !fullname ||
+            !studentId ||
+            !email ||
+            !phone ||
+            !password ||
+            !confirmPassword
+        ) {
+            showMessage(message, "Please fill in all fields.", "red");
+            return;
+        }
 
         if (password.length < 6) {
-            message.textContent = "Password must contain at least 6 characters!";
-            message.style.color = "red";
+            showMessage(
+                message,
+                "Password must contain at least 6 characters!",
+                "red"
+            );
             return;
         }
 
         if (password !== confirmPassword) {
-            message.textContent = "Passwords do not match!";
-            message.style.color = "red";
+            showMessage(
+                message,
+                "Passwords do not match!",
+                "red"
+            );
             return;
         }
-
-        const students = getStudents();
-        const admins = getAdmins();
 
         const emailExists =
-            students.some(s => s.email.toLowerCase() === email) ||
-            admins.some(a => a.email.toLowerCase() === email);
+            students.some(student =>
+                student.email.toLowerCase() === email
+            ) ||
+            admins.some(admin =>
+                admin.email.toLowerCase() === email
+            );
 
-        const idExists = students.some(s => s.studentId === studentId);
+        const studentIdExists = students.some(
+            student => student.studentId === studentId
+        );
 
-        if (emailExists) {
-            message.textContent = "This email is already registered!";
-            message.style.color = "red";
-            return;
-        }
-
-        if (idExists) {
-            message.textContent = "This student ID is already registered!";
-            message.style.color = "red";
+        if (emailExists || studentIdExists) {
+            showMessage(
+                message,
+                "Email or Student ID already registered!",
+                "red"
+            );
             return;
         }
 
         students.push({
-            name,
+            fullname,
             studentId,
             email,
             phone,
             password
         });
 
-        localStorage.setItem("unifind_students", JSON.stringify(students));
+        saveStudents(students);
 
-        message.textContent = "Registration successful! You can now login.";
-        message.style.color = "green";
+        showMessage(
+            message,
+            "Registration successful! Redirecting to login...",
+            "green"
+        );
 
         registerForm.reset();
+
+        setTimeout(function() {
+            window.location.href = "login.html";
+        }, 1500);
+
     });
+}
+
+// ==========================================
+// LOGIN SYSTEM
+// ADMIN + STUDENT
+// ==========================================
+
+if (loginForm) {
+
+    loginForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById("email").value.trim().toLowerCase();
+
+        const password =
+            document.getElementById("password").value;
+
+        const message =
+            document.getElementById("message");
+
+        // Clear previous sessions
+        sessionStorage.removeItem("unifind_admin");
+        sessionStorage.removeItem("unifind_logged_in");
+        sessionStorage.removeItem("unifind_role");
+
+        // ==================================
+        // ADMIN LOGIN
+        // ==================================
+
+        const admins = getAdmins();
+
+        const admin = admins.find(account =>
+            account.email.trim().toLowerCase() === email &&
+            account.password === password
+        );
+
+        if (admin) {
+
+            sessionStorage.setItem(
+                "unifind_role",
+                "admin"
+            );
+
+            sessionStorage.setItem(
+                "unifind_admin",
+                JSON.stringify({
+                    name: admin.name,
+                    email: admin.email
+                })
+            );
+
+            showMessage(
+                message,
+                "Admin login successful! Opening dashboard...",
+                "green"
+            );
+
+            setTimeout(function() {
+                window.location.href = "admin.html";
+            }, 700);
+
+            return;
+        }
+
+        // ==================================
+        // STUDENT LOGIN
+        // ==================================
+
+        const students = getStudents();
+
+        const student = students.find(account =>
+            account.email.trim().toLowerCase() === email &&
+            account.password === password
+        );
+
+        if (student) {
+
+            sessionStorage.setItem(
+                "unifind_role",
+                "student"
+            );
+
+            sessionStorage.setItem(
+                "unifind_logged_in",
+                JSON.stringify({
+                    fullname: student.fullname,
+                    studentId: student.studentId,
+                    email: student.email
+                })
+            );
+
+            showMessage(
+                message,
+                "Login successful! Opening student page...",
+                "green"
+            );
+
+            setTimeout(function() {
+                window.location.href = "lost-found.html";
+            }, 700);
+
+            return;
+        }
+
+        showMessage(
+            message,
+            "Invalid email or password!",
+            "red"
+        );
+
+    });
+}
+
+// ==========================================
+// MESSAGE HELPER
+// ==========================================
+
+function showMessage(element, message, color) {
+
+    if (!element) return;
+
+    element.textContent = message;
+    element.style.color = color;
+
 }
