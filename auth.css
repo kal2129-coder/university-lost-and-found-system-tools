@@ -8,11 +8,11 @@
 body {
     font-family: Arial, sans-serif;
     min-height: 100vh;
-    background: linear-gradient(135deg, #0f172a, #1e40af);
+    background: linear-gradient(135deg, #0f172a, #2563eb);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 25px;
 }
 
 .auth-container {
@@ -36,7 +36,7 @@ body {
     margin-bottom: 25px;
 }
 
-h1 {
+.auth-card h1 {
     text-align: center;
     color: #172554;
     font-size: 28px;
@@ -92,6 +92,7 @@ button {
 
 button:hover {
     background: #1d4ed8;
+    transform: translateY(-2px);
 }
 
 #message {
@@ -119,7 +120,7 @@ button:hover {
 
 @media (max-width: 480px) {
     .auth-card {
-        padding: 35px 22px;
+        padding: 30px 22px;
     }
 
     h1 {
